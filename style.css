@@ -1,0 +1,48 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 47% 22%,#ffba6044,transparent 59%,#11080691),url(desk.webp) center/cover fixed;color:#fff4da;font:15px "PingFang SC",sans-serif;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+button,select,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;padding:0;border:0}button:hover,a:hover{filter:brightness(1.12);text-decoration:underline;text-underline-offset:5px}button:disabled{opacity:.36;pointer-events:none}header,footer,header div,.line,.actions,aside{display:flex;align-items:center;justify-content:space-between}header{padding:0 4vw;height:74px}header div{gap:26px}header div button:last-child{border:1px solid;border-radius:50%;width:26px;height:26px}.brand{font:700 22px 'Songti SC',serif;letter-spacing:3px}.brand span,small,#counter{font:12px Menlo,monospace;letter-spacing:1px}main{display:grid;place-items:center;padding:26px 6vw 10px 2vw}
+#book{position:relative;width:min(85vw,1130px,119svh);aspect-ratio:1.56;container-type:inline-size;color:#30251e;isolation:isolate}
+#pages,#cover{position:absolute;inset:0;border-radius:1cqw;background:linear-gradient(90deg,#c59358,#e6b77d 47%,#b38045 49.8%,#edc48b 50.5%,#d7a967 52%,#d6a463);box-shadow:0 2px #966836,0 5px #6c4624,0 18px 33px #160a02a8,inset 0 1px 3px #fff9}
+#pages:after,.paper:after,#cover:after,.ticket:after{content:"";position:absolute;inset:0;background:url(grain.png);opacity:.14;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit;z-index:8}
+nav{position:absolute;left:99%;top:3%;height:94%;display:flex;flex-direction:column;width:5.4cqw;gap:.42cqw}
+nav button{flex:1;border-radius:0 .65cqw .65cqw 0;background:var(--tab);box-shadow:inset 10px -4px 12px #0003,2px 3px 4px #0004;writing-mode:vertical-rl;letter-spacing:.14em;font-weight:bold;font-size:1.42cqw;display:grid;place-items:center;padding-left:.65cqw;transition:.25s}
+nav button.on{width:122%;box-shadow:inset 0 0 0 2px #fffa,3px 3px 6px #0005}
+.left,.right{position:absolute;width:45%;height:92%;top:4%}.left{left:2%}.right{right:2.4%}.paper,.print{background:#fff9e8;box-shadow:0 2px 4px #3d230d70,2px 4px #eee2c9,3px 6px 9px #3d230d59}
+.cv{padding:3cqw;transform:rotate(.6deg);font-size:1.43cqw}.line{border-bottom:1px solid;padding-bottom:.5cqw;font-size:1.6cqw}.line small,.ticket,.stamp small,.meta{font:1.15cqw Menlo,monospace}.cv h1{font:900 5.4cqw 'Songti SC',serif;letter-spacing:.12em;margin:1.4cqw 0 .25cqw}.role{color:#98321f;font-weight:bold;letter-spacing:.12em;margin-bottom:2cqw}.cv p{line-height:1.62;margin:.7cqw 0 1.15cqw}.actions{position:absolute;bottom:2.4cqw;left:3cqw;right:3cqw}.actions button,.red{background:#913521;color:white;padding:.9cqw 1.7cqw;border-radius:3px}
+.print{position:absolute;padding:.8cqw;transition:.25s}.print:hover{z-index:6;scale:1.06}.print img{width:100%;display:block}.p1{width:54%;left:6%;top:3%;rotate:-9deg}.p2{width:52%;right:2%;top:10%;rotate:8deg}.p3{width:43%;left:12%;bottom:3%;rotate:-5deg;padding-bottom:1cqw}.p3 i{display:block;font:italic 2cqw Georgia;margin-top:.6cqw}.p3:before,.p2:before{content:"";position:absolute;width:50%;height:3cqw;left:26%;top:-1.3cqw;background:#efdca698;rotate:4deg;box-shadow:0 1px 1px #0001}
+.clip{position:absolute;left:18%;top:-7%;width:8cqw;height:5cqw;background:linear-gradient(#341f10,#b2946d 15%,#f2dfb1 18%,#725940 30%,#503927 70%,#ac8962 85%,#543927);border-radius:.8cqw;box-shadow:1px 4px 4px #3218;rotate:-4deg}.clip:after{content:"";position:absolute;width:3cqw;height:3cqw;left:2.2cqw;top:-2.1cqw;border:.3cqw solid #b39c73;border-radius:50%;box-shadow:inset 0 0 0 .5cqw #654a31,0 2px 3px #3219}
+.ticket{position:absolute;right:2%;bottom:22%;background:#efca92;color:#802b1e;width:17cqw;text-align:center;rotate:5deg;padding:1cqw;border:2px dashed;box-shadow:2px 3px 5px #3215}.ticket b{display:block;font:900 2.2cqw Georgia}.ticket div{height:2cqw;background:repeating-linear-gradient(90deg,#412712 0 2px,transparent 2px 5px,#412712 5px 6px,transparent 6px 8px);margin:.5cqw}
+.stamp{position:absolute;bottom:5%;right:2%;padding:.65cqw 1.4cqw;color:#8c311c;border:.45cqw double;rotate:-6deg;font:bold 2.2cqw serif}.stamp small{display:block;margin-top:.5cqw}
+footer{justify-content:center;height:76px;gap:3vw}#counter{min-width:100px;text-align:center}
+.art{display:grid;place-items:center;padding:1.2cqw;rotate:-1deg;cursor:zoom-in}.art img,.art video{position:absolute;width:94%;height:95%;object-fit:contain}.desc{padding:4cqw 3cqw;rotate:.6deg}.desc h2{font:900 3.6cqw/1.25 "Songti SC",serif;margin:2cqw 0}.desc select,#deck select{border:0;border-bottom:1px solid;padding:.6cqw;background:transparent;font-size:1.6cqw}.desc .line{margin-bottom:2cqw}.strip{position:absolute;left:3cqw;right:3cqw;bottom:10cqw;display:flex;gap:1cqw;overflow:auto;padding:1cqw 0}.strip img{height:10cqw;width:7cqw;object-fit:cover}.strip .on{outline:3px solid #98321f;outline-offset:-3px}.desc .actions{font-size:1.5cqw}
+#deck{height:100%;overflow:hidden;text-align:center;padding-top:2cqw;touch-action:pan-y}#deck h2{font:700 2.8cqw 'Songti SC';margin:0 0 1cqw}.card{position:absolute;top:23%;left:36%;width:28%;height:60%;padding:.8cqw;background:#fff8ea;box-shadow:0 6px 18px #3217;transition:transform .35s;transform-origin:50% 150%}.card img{width:100%;height:100%;object-fit:contain;pointer-events:none}.card.focus{outline:3px solid #9c3822}.caption{position:absolute;bottom:3%;width:100%;font-size:1.8cqw}
+#viewer,dialog::backdrop{background:#120c08ec}#viewer{position:fixed;inset:0;z-index:15}#frame{height:calc(100% - 72px);overflow:hidden;display:grid;place-items:center;touch-action:none}#frame>*{max-width:95vw;max-height:calc(100svh - 96px);cursor:grab}aside{justify-content:center;gap:4vw;height:72px;font-size:18px}dialog{width:min(420px,91vw);border:0;line-height:1.8;padding:30px;background:#fff8e9;color:#3c2619}
+#cover{left:50%;text-align:center;padding:12% 5%;transform-origin:left;background:#cc9655}.label{background:#eddfbc;padding:3cqw;font:2cqw Georgia;rotate:-4deg;margin-bottom:8cqw}#cover button{font-size:2cqw}
+@media(max-aspect-ratio:1/1){
+header{font-size:12px;height:60px}header div{gap:12px}.brand{font-size:18px}.brand span{display:none}main{padding:8px 13vw 8px 2vw}#book{width:min(84vw,56svh);aspect-ratio:.69}nav{width:12cqw}nav button{font-size:3.1cqw}.collage{display:none}.right,.left.art{width:92%;height:94%;left:4%;top:3%}.cv{padding:6cqw;font-size:3.2cqw}.cv h1{font-size:11cqw;margin:4cqw 0 1cqw}.role{margin-bottom:5cqw}.line{font-size:3.6cqw;padding-bottom:1cqw}.line small{font-size:2.4cqw}.cv p{margin:2cqw 0 3cqw}.actions{bottom:5cqw;left:6cqw;right:6cqw}.actions button{padding:2.5cqw}.left.art{height:67%}.desc{height:25%;top:72%;padding:2cqw 4cqw}.desc h2{margin:1cqw 0;font-size:4.7cqw}.desc select,#deck select,.desc .actions,.meta{font-size:3.3cqw}.desc .actions{bottom:2cqw;left:4cqw;right:4cqw}.strip,.desc .line{display:none}.card{width:66%;left:17%}#deck{padding-top:8cqw}#deck h2{font-size:6cqw}.caption{font-size:4cqw;bottom:5%}#cover{left:0;padding:25% 8%}.label,#cover button{font-size:6cqw}footer{height:62px;font-size:13px}}
+#deck{position:relative;border-radius:inherit}
+#deck .card{top:21%;height:55%;width:26%;left:37%;transform-origin:50% 135%}
+.caption{left:0;z-index:10;bottom:3%;font-weight:bold}
+#pages:after{opacity:.075}.paper:after{opacity:.045}.desc .line{margin-bottom:1.7cqw}
+#pages{touch-action:pan-y}
+#deck .card:hover{filter:brightness(1.07)}
+#viewer{touch-action:none}
+@media(max-aspect-ratio:1/1){#deck .card{width:64%;left:18%;top:23%;height:55%}.caption{bottom:6%}.desc .meta{font-size:2.8cqw}}
+@media(min-aspect-ratio:1/1) and (max-height:760px){#book{width:min(84vw,calc((100svh - 162px)*1.56))}header,footer{height:60px}}
+
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:.55cqw}
+.choices button{font-size:1.42cqw;padding:.65cqw 1cqw;text-align:left;background:#eedecc;border-radius:2px}
+.choices small{float:right;font-size:1.15cqw}
+.movies{grid-template-columns:1fr}
+.choices .chosen{background:#85301e;color:#fff}
+.special h2{font-size:2.8cqw;margin:1.45cqw 0}
+.special .strip{bottom:9cqw}
+@media(max-aspect-ratio:1/1){
+#pages:has(.special) .art{height:58%}
+.right.special{height:34%;top:63%;padding-top:2.5cqw}
+.choices{gap:1cqw}
+.choices button{font-size:3.35cqw;padding:1cqw 2cqw}
+.choices small{font-size:2.8cqw}
+.special h2{font-size:4cqw}
+.special .meta{font-size:2.8cqw}
+}

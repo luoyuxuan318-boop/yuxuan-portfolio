@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>罗雨轩 · 个人作品集</title>
+<link rel="stylesheet" href="style.css">
+<header><button onclick="home()" class="brand">罗雨轩 <span> / &nbsp; PORTFOLIO</span></button><div><button id="mode" onclick="toggle()">▥　选片模式</button><button onclick="help.showModal()" aria-label="帮助">?</button></div></header>
+<main><div id="book"><nav id="tabs"></nav><div id="pages"></div><div id="cover" hidden><div class="label">PERSONAL<br>FILE<hr>罗雨轩　/　创意作品集</div><button onclick="home()">打开档案　↗</button></div></div></main>
+<footer><button id="prev" onclick="step(-1)">←　上一页</button><span id="counter"></span><button id="next" onclick="step(1)">下一页　→</button></footer>
+<template id="resume">
+<div class="left collage">
+<button class="print p1" onclick="jump('S11')"><img src="media/S11s.webp" alt="卢广仲与陶喆专场"></button>
+<button class="print p2" onclick="jump('J06')"><img src="media/J06s.webp" alt="Jam Afternoon"></button>
+<button class="print p3" onclick="jump('S27')"><img src="media/S27s.webp" alt="现场摄影"><i>Live Session</i></button>
+<div class="clip"></div><div class="ticket">ADMIT ONE <b>103 WORKS</b><div></div> N° 2026 · LYX</div>
+<button class="stamp" onclick="toggle()">作品选览 ↗<small>VIEW COLLECTION</small></button>
+</div>
+<div class="right paper cv">
+<div class="line"><strong>个人简历</strong><small>CURRICULUM VITAE　/　01</small></div>
+<h1>罗雨轩</h1><div class="role">品牌创意与内容策划　·　南昌</div>
+<div class="line"><strong>南昌秋山社</strong><small>2026.05 — 11</small></div>
+<p>负责品牌运营与活动策划。围绕歌手专场，把音乐、海报和特调酒单串成同一场演出体验。</p>
+<p>独立运营周日 R&B 专场，单场到场近百人。从零运营品牌小红书，积累 1,000 多名粉丝。</p>
+<div class="line"><strong>品牌经历</strong><small>2023 — 2025</small></div>
+<p>PRADA 买手部商品助理实习、ELYWOOD 品牌战略研究实习、香奈儿品牌公关兼职助理。</p>
+<div class="line"><strong>中央美术学院</strong><small>2022 — 2026</small></div>
+<p>艺术管理本科　/　法国 KEDGE 商学院交换</p>
+<div class="actions"><a href="resume.pdf" target="_blank">完整简历 PDF ↗</a><button onclick="step(1)">翻看作品　→</button></div>
+</div></template>
+<div id="viewer" hidden><div id="frame"></div><aside><button onclick="detailMove(-1)">←</button><button onclick="zoom(-.25)">－</button><button id="scale" onclick="resetZoom()">100%</button><button onclick="zoom(.25)">＋</button><button onclick="detailMove(1)">→</button><button onclick="closeView()">收起 ×</button></aside></div>
+<dialog id="help"><button style="float:right" onclick="help.close()">关闭 ×</button><h2>翻阅档案</h2>左右滑动或按方向键翻页。右侧书签跳到分类，点击作品放大，按 Esc 返回。选片时拖动卡片旋转。<p>在摄影页点选题材，在视频页直接点片名。使用鼠标滚轮缩放，拖动画面查看细节。</p></dialog>
+<script src="works.js"></script><script src="app.js"></script></html>
