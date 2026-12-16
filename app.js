@@ -1,9 +1,9 @@
-const $=s=>document.querySelector(s),cats=[...new Set(works.map(x=>x.cat))],colors=['#e6cc96','#ed9578','#dcb3c4','#e8c16b','#a8c4a6','#9cbeca','#bdb0d8']
+const $=s=>document.querySelector(s),cats=[...new Set(works.map(x=>x.cat))],colors=['#e6cc96','#a5c9bf','#ed9578','#dcb3c4','#e8c16b','#a8c4a6','#9cbeca','#bdb0d8']
 let page=-1,deck=false,filter='',opened=false,z=1,dx=0,dy=0
 const active=()=>works[page],pool=()=>works.filter(x=>!filter||x.sub===filter),wrap=(i,n)=>(i%n+n)%n
 function home(){deck=false;filter='';page=-1;render()}
 function jump(id){deck=false;filter='';page=works.findIndex(x=>x.id===id);render()}
-function group(i){if(i===3||i===4)deck=false;filter='';page=works.findIndex(x=>x.cat===cats[i]);render()}
+function group(i){if(['Vibe Coding','摄影','视频剪辑'].includes(cats[i]))deck=false;filter='';page=works.findIndex(x=>x.cat===cats[i]);render()}
 function toggle(){if(page<0)page=0;deck=!deck;render()}
 function choose(s){filter=s;if(s)page=works.findIndex(x=>x.sub===s);render()}
 function step(n){
@@ -16,7 +16,7 @@ function step(n){
 function media(x){return x.video?'<video controls playsinline preload="none" '+(x.cat==='动画'?'loop ':'')+'poster="media/'+x.id+'.webp" src="media/'+x.id+'.mp4"></video>':'<img draggable="false" src="media/'+x.id+'.webp" alt="'+x.title+'">'}
 function render(dir=1){
  const x=active(),list=pool(),idx=list.indexOf(x),n=list.length
- tabs.innerHTML=['简历','音乐','活动','餐饮','摄影','视频','动画'].map((a,i)=>'<button title="'+(cats[i-1]||a)+'" style="--tab:'+colors[i]+'" class="'+((i?x?.cat===cats[i-1]:!x)?'on':'')+'" onclick="'+(i?'group('+(i-1)+')':'home()')+'">'+a+'</button>').join('')
+ tabs.innerHTML=['简历','Vibe Coding','音乐','活动','餐饮','摄影','视频','动画'].map((a,i)=>'<button title="'+(cats[i-1]||a)+'" style="--tab:'+colors[i]+'" class="'+((i?x?.cat===cats[i-1]:!x)?'on':'')+'" onclick="'+(i?'group('+(i-1)+')':'home()')+'">'+a+'</button>').join('')
  mode.textContent=deck?'▤　翻书模式':'▥　选片模式'
  prev.disabled=page===-2;next.disabled=!deck&&!filter&&page===works.length-1
  counter.textContent=page===-2?'封面':page===-1?'个人简历':(idx+1)+' / '+n
@@ -41,9 +41,9 @@ function render(dir=1){
  return
  }
  const series=works.filter(a=>a.cat===x.cat&&a.sub===x.sub)
- const special=['摄影','视频剪辑'].includes(x.cat)
+ const special=['Vibe Coding','摄影','视频剪辑'].includes(x.cat)
  const listNav=x.cat==='摄影'?'<button class="'+(!filter?'chosen':'')+'" onclick="choose(\'\')">全部 '+works.filter(a=>a.cat===x.cat).length+'</button>'+types.map(t=>`<button class="${filter===t?'chosen':''}" onclick="choose('${t}')">${t} <small>${works.filter(a=>a.sub===t).length}</small></button>`).join(''):works.filter(a=>a.cat===x.cat).map(a=>`<button class="${a===x?'chosen':''}" onclick="jump('${a.id}')">▷　${a.title}</button>`).join('')
- pages.innerHTML=`<div class="left paper art">${media(x)}</div><div class="right paper desc ${special?"special":""}"><div class="line"><strong>${x.cat}</strong><small>${x.cat==='摄影'?'摄影 · 罗雨轩':x.id.replace('new','')} / ${x.video?'MOTION':'STILL'}</small></div>${special?'<div class="choices '+(x.video?'movies':'')+'">'+listNav+'</div>':menu}<h2>${x.title}</h2><div class="meta">${x.sub}　·　${series.indexOf(x)+1} / ${series.length}</div><div class="strip">${series.map(w=>'<button class="'+(x===w?'on':'')+'" onclick="page='+works.indexOf(w)+';render()"><img src="media/'+w.id+'s.webp" alt="'+w.title+'"></button>').join('')}</div><div class="actions"><button onclick="toggle()">旋转选片</button><button onclick="view()">${x.video?'放大播放':'放大查看'}　↗</button></div></div>`
+ pages.innerHTML=`<div class="left paper art">${media(x)}</div><div class="right paper desc ${x.cat==='Vibe Coding'?'coding':''} ${special?"special":""}"><div class="line"><strong>${x.cat}</strong><small>${x.cat==='摄影'?'摄影 · 罗雨轩':x.id.replace('new','')} / ${x.video?'MOTION':'STILL'}</small></div>${special?'<div class="choices '+(x.video?'movies':'')+'">'+listNav+'</div>':menu}<h2>${x.title}</h2><div class="meta">${x.sub}　·　${series.indexOf(x)+1} / ${series.length}</div><div class="strip">${series.map(w=>'<button class="'+(x===w?'on':'')+'" onclick="page='+works.indexOf(w)+';render()"><img src="media/'+w.id+'s.webp" alt="'+w.title+'"></button>').join('')}</div><div class="actions"><button onclick="toggle()">旋转选片</button><button onclick="view()">${x.video?'放大播放':'放大查看'}　↗</button></div></div>`
  if(!x.video)$('.art').onclick=view
  $('.strip').scrollLeft=$('.strip .on').offsetLeft-$('.strip').clientWidth/2
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$(dir>0?'.right':'.left').animate([{transform:'perspective(1300px) rotateY('+dir*88+'deg)',transformOrigin:dir>0?'left':'right',filter:'brightness(.64)'},{transform:'perspective(1300px) rotateY(0deg)',transformOrigin:dir>0?'left':'right'}],{duration:410,easing:'ease-out'})

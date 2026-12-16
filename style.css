@@ -46,3 +46,12 @@ header{font-size:12px;height:60px}header div{gap:12px}.brand{font-size:18px}.bra
 .special h2{font-size:4cqw}
 .special .meta{font-size:2.8cqw}
 }
+
+nav button[title="Vibe Coding"]{writing-mode:horizontal-tb;letter-spacing:0;line-height:1.05;font-size:1.22cqw;padding:0 .25cqw 0 .62cqw}
+.coding h2{font-size:2.24cqw}
+.coding .strip img{width:10cqw;height:8cqw}
+@media(max-aspect-ratio:1/1){
+ nav button[title="Vibe Coding"]{font-size:2.8cqw}
+ .coding h2{font-size:3.8cqw}
+ .coding .choices button{font-size:3.2cqw}
+}
